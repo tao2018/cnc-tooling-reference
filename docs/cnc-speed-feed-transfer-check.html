@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CNC Speed-and-Feed Transfer Check: Engagement, Runout and Chip Load</title>
+  <meta name="description" content="A practical worksheet for transferring CNC milling parameters by checking chip load, radial engagement, flute count, tool runout and proof-cut evidence.">
+  <meta name="robots" content="index,follow">
+  <style>
+    :root { color-scheme: light; --ink:#16242d; --muted:#52646f; --line:#d5e0e5; --accent:#126a78; --wash:#f1f6f7; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--wash); }
+    article { max-width:960px; margin:auto; padding:44px 24px 70px; background:#fff; }
+    h1 { font-size:clamp(2rem,4vw,3.25rem); line-height:1.08; }
+    h2 { margin-top:2.3rem; border-bottom:2px solid var(--line); padding-bottom:.35rem; }
+    p, li { max-width:82ch; }
+    .lede { font-size:1.2rem; color:var(--muted); }
+    .gate { padding:1rem 1.2rem; border-left:5px solid var(--accent); background:#eef7f8; }
+    table { width:100%; border-collapse:collapse; margin:1rem 0 2rem; }
+    th, td { padding:.75rem; text-align:left; vertical-align:top; border:1px solid var(--line); }
+    th { background:#e8f1f3; }
+    code { background:#edf2f4; padding:.1rem .3rem; }
+    a { color:var(--accent); text-underline-offset:3px; }
+  </style>
+</head>
+<body>
+<article>
+  <header>
+    <p>CNC milling parameter-transfer worksheet</p>
+    <h1>CNC Speed-and-Feed Transfer Check: Engagement, Runout and Chip Load</h1>
+    <p class="lede">A published feed rate is not a portable setting. Transfer it only after the cutter diameter, flute count, radial engagement, assembled runout, projection and chip-exit conditions have been matched—or deliberately accounted for.</p>
+  </header>
+
+  <h2>Convert feed rate into a comparable quantity</h2>
+  <p>Start with the programmed feed per tooth, <code>fz = vf / (n × z)</code>. In that relationship, the programmed table motion is divided by spindle revolutions and the cutter's active edge count. This removes one common source of false comparison, but it does not prove that two cuts load their edges the same way. Light radial engagement reduces the maximum chip thickness relative to the nominal feed per tooth, while runout can make one flute carry more than the average.</p>
+
+  <h2>Record the conditions that make the number meaningful</h2>
+  <table>
+    <thead><tr><th>Transfer item</th><th>Record before the trial</th><th>Why it controls the result</th></tr></thead>
+    <tbody>
+      <tr><td>Cutter</td><td>Diameter, flute count, edge geometry, coating, corner form</td><td>Changes tooth spacing, chip room, edge strength and effective cutting speed.</td></tr>
+      <tr><td>Engagement</td><td>Radial width, axial depth, entry style and corner engagement</td><td>Determines chip-thickness history, contact time and load spikes.</td></tr>
+      <tr><td>Assembly</td><td>Holder, gauge length and measured runout near the cutting edge</td><td>Unequal tooth loading can overload one edge even when average chip load looks conservative.</td></tr>
+      <tr><td>Workpiece</td><td>Material condition, stock skin, rigidity and clamping</td><td>Hardness, adhesion, scale and structural compliance change the usable window.</td></tr>
+      <tr><td>Chip exit</td><td>Toolpath exit, flute space, coolant or air direction</td><td>Re-cut chips can imitate excessive feed, poor geometry or unstable holding.</td></tr>
+      <tr><td>Release evidence</td><td>Load trend, chips, sound, edge wear, size and finish</td><td>A parameter becomes reusable only after the proof cut passes measurable gates.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Worked comparison: the same feed is not the same cut</h2>
+  <p>A hypothetical 10 mm four-flute end mill running at 12,000 rpm and 2,400 mm/min has a nominal feed per tooth of 0.050 mm. Replacing it with a six-flute tool while keeping the same spindle speed and table feed lowers the nominal value to about 0.033 mm per tooth. Raising feed to 3,600 mm/min restores the arithmetic value of 0.050 mm, but it does not automatically restore the process: the six-flute tool has less chip space, may have different edge preparation, and can respond differently to runout and engagement.</p>
+
+  <h2>Use engagement as a boundary, not a footnote</h2>
+  <p>A parameter proven in a wide side cut should not be copied into a low-engagement dynamic path without checking the tool maker's chip-thinning guidance or a validated CAM model. The reverse transfer can also fail: a feed selected for light engagement may overload the cutter when a corner or entry move suddenly increases contact. Review the maximum engagement along the path, not just the nominal stepover entered in the operation.</p>
+
+  <h2>Measure the assembled tool before blaming the formula</h2>
+  <p>Runout should be measured on the assembled cutter close to the cutting edge. A holder that appears acceptable at the taper can still show damaging eccentricity at a long projection. Compare edge wear around all flutes after the first controlled interval. One polished or chipped flute beside lightly marked neighbors is evidence that the average feed per tooth is hiding unequal load distribution.</p>
+
+  <h2>Release with a small proof cut</h2>
+  <ol>
+    <li>Choose a representative but noncritical feature and define a conservative starting point.</li>
+    <li>Keep the tool assembly, material condition and chip-control method fixed.</li>
+    <li>Record actual spindle speed, feed, engagement and assembled runout.</li>
+    <li>Inspect chips, load trend, finished surface and every cutting edge.</li>
+    <li>Advance only one boundary at a time; stop for rising load, chip packing, asymmetric wear, size drift or unstable sound.</li>
+  </ol>
+  <p class="gate"><strong>Release rule:</strong> a transferred number is a trial condition until the assembled tool and representative feature pass the same inspection gates as the original process.</p>
+
+  <h2>Technical references</h2>
+  <ul>
+    <li><a href="https://www.axkxa.com/cnc-carbide-end-mills-coating-geometry-cutting-parameters/">Carbide end-mill geometry, coating and cutting-parameter selection</a></li>
+    <li><a href="https://www.axkxa.com/feed-per-tooth-cnc-milling-chip-load-optimization-carbide-end-mills/">Feed per tooth and chip-load optimization for CNC milling</a></li>
+    <li><a href="https://www.axkxa.com/tool-holder-runout-cnc-milling-carbide-end-mills-microns/">Tool-holder runout and carbide end-mill life</a></li>
+  </ul>
+
+  <p>This worksheet describes hypothetical process planning, not a universal parameter table. Released drawings, tool-maker limits, machine capability, workholding analysis and validated inspection plans remain authoritative.</p>
+</article>
+</body>
+</html>
