@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A Bolt Circle Is Only as Accurate as Its Bore Datum Transfer</title><meta name="description" content="A practical CNC review worksheet for transferring a finished bore datum to a flange pilot, keyway and bolt circle without accumulating setup error."><meta name="robots" content="index,follow"><style>body{margin:0;background:#f2f5f6;color:#18232c;font:17px/1.65 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:48px 26px;background:#fff}h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.08}h2{margin-top:2.2rem;border-bottom:2px solid #d9e1e6;padding-bottom:.3rem}table{width:100%;border-collapse:collapse}th,td{padding:.75rem;border:1px solid #cfd9df;text-align:left;vertical-align:top}th{background:#eaf1f3}a{color:#096779}.note{border-left:5px solid #096779;background:#eef7f7;padding:1rem 1.2rem}footer{margin-top:3rem;border-top:1px solid #ccd7dd;padding-top:1rem;color:#52616c}</style></head><body><main>
+<p>CNC drawing review worksheet</p><h1>A Bolt Circle Is Only as Accurate as Its Bore Datum Transfer</h1>
+<p class="note">A coordinate table does not create position accuracy. If the second setup locates from a rough outside diameter while the drawing references the finished bore, every hole can be numerically correct and functionally eccentric.</p>
+<h2>Start with the datum sentence</h2>
+<p>Write one sentence before selecting tools: “The finished bore establishes axis A; the coupling face establishes plane B; the pilot, keyway and bolt circle are controlled from A-B.” If the fixture, probe routine and inspection program do not reproduce that sentence, the process plan has already departed from the drawing.</p>
+<h2>Five checks before releasing the second setup</h2>
+<table><thead><tr><th>Check</th><th>Evidence</th><th>Stop condition</th></tr></thead><tbody>
+<tr><td>Bore acceptance</td><td>Size at two depths and two clock positions; taper and roundness recorded</td><td>Do not use an unaccepted bore as a locator</td></tr>
+<tr><td>Locator contact</td><td>Expanding mandrel contacts the intended bore length and seats against a clean face stop</td><td>Reject contact across a keyway edge or burr</td></tr>
+<tr><td>Clamping force</td><td>Expansion is sufficient to resist torque without measurably growing a thin hub</td><td>Do not hide preload distortion inside an in-cycle probe result</td></tr>
+<tr><td>Axis recovery</td><td>Probe or qualification result agrees with the mechanical locator</td><td>Do not average away a real fixture mismatch</td></tr>
+<tr><td>Free-state release</td><td>Runout and position are rechecked after unclamping</td><td>A perfect clamped result is not final evidence</td></tr>
+</tbody></table>
+<h2>Tool choice follows the datum chain</h2>
+<p>An indexable drill can create the rough opening, but a fine-boring head gives a measured correction loop for an H7 datum bore. The keyway is better roughed undersize and finished on each wall than cut full width if slot force can rotate or spring the hub. A short carbide drill controls the bolt-circle holes, while a programmed chamfer mill creates consistent edge breaks without hand pressure on a reference face.</p>
+<p>The sequence matters more than any single cutter: finish and inspect the bore; locate on that bore; finish the pilot and face; machine the keyway and bolt circle from the recovered axis; then inspect position from the same A-B definition.</p>
+<h2>What to record</h2>
+<ul><li>Finished bore size, taper and roundness.</li><li>Mandrel model, contact length, expansion setting and axial stop.</li><li>Assembled tool runout and cutting-edge life for the bore and holes.</li><li>Pilot runout and bolt-circle true position to A-B.</li><li>Keyway width, center plane and burr condition.</li><li>Free-state measurement after fixture release.</li></ul>
+<h2>Related drawing-led cases</h2>
+<ul><li><a href="https://www.axkxa.com/42crmo4-flanged-coupling-hub-cnc-tool-selection-h7-bore-keyway-bolt-circle/">42CrMo4 coupling hub: H7 bore, keyway and bolt circle</a></li><li><a href="https://www.axkxa.com/aisi-1045-taper-lock-pulley-hub-cnc-taper-bore-keyway-radial-threads/">AISI 1045 taper-lock hub: taper bore and keyway</a></li><li><a href="https://www.axkxa.com/304-stainless-eccentric-clamp-hub-cnc-offset-bore-radial-thread-groove-tooling/">304 stainless eccentric hub: offset bore and radial features</a></li></ul>
+<footer><p>This is an independent hypothetical process-review worksheet, not a customer drawing, universal cutting-data sheet or inspection release.</p><p><a href="./index.html">Return to the CNC drawing feature guide</a></p></footer>
+</main></body></html>
